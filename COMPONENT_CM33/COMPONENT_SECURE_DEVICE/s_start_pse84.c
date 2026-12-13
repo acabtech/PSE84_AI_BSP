@@ -46,8 +46,27 @@ CY_MISRA_DEVIATE_BLOCK_START('MISRA C-2012 Rule 18.3', 1, \
 // Initial Setup
 //----------------------------------------------------------------
 
-extern unsigned int __INITIAL_SP;
-extern unsigned int __STACK_LIMIT;
+#if defined(__llvm__) && !defined(__ARMCC_VERSION)
+extern unsigned int __stack;
+extern uint32_t __stack_limit;
+#define __INITIAL_SP __stack
+#define __STACK_LIMIT __stack_limit
+#elif defined(__ARMCC_VERSION)
+extern unsigned int Image$$ARM_LIB_STACK$$ZI$$Base;
+extern unsigned int Image$$ARM_LIB_STACK$$ZI$$Limit;
+#define __INITIAL_SP Image$$ARM_LIB_STACK$$ZI$$Base
+#define __STACK_LIMIT Image$$ARM_LIB_STACK$$ZI$$Limit
+#elif defined (__GNUC__)
+extern unsigned int __StackTop;
+extern uint32_t __StackLimit;
+#define __INITIAL_SP __StackTop
+#define __STACK_LIMIT __StackLimit
+#elif defined (__ICCARM__)
+extern unsigned int CSTACK$$Base;
+extern unsigned int CSTACK$$Limit;
+#define __INITIAL_SP CSTACK$$Base
+#define __STACK_LIMIT CSTACK$$Limit
+#endif
 
 void SysLib_FaultHandler(uint32_t const *faultStackAddr);
 void S_NMIException_Handler(void);
