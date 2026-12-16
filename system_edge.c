@@ -719,6 +719,9 @@ void Cy_SysCM33Enable(uint32_t vectorTableOffset, uint32_t waitus)
     cpuState = Cy_SysCM33GetStatus();
     if (CY_SYS_CORE_STATUS_ACTIVE == cpuState)
     {
+        /* Set CPU wait */
+        CY_REG32_CLR_SET(MXCM33->CM33_CTL, MXCM33_CM33_CTL_CPU_WAIT, CY_SYS_CPU_WAIT_DEFAULT);
+        /* Resets the core */
         Cy_SysCM33Reset(CY_SYS_CORE_WAIT_10US);
     }
 
