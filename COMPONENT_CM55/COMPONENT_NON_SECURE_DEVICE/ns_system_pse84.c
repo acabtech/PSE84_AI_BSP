@@ -86,6 +86,13 @@ uint32_t cy_delayFreqMhz  = (uint8_t)((CY_CLK_SYSTEM_FREQ_HZ_DEFAULT + CY_DELAY_
 /** Holds the AHB frequency. Updated by \ref SystemCoreClockUpdate(). */
 uint32_t cy_AhbFreqHz = CY_CLK_SYSTEM_FREQ_HZ_DEFAULT;
 
+bool cy_WakeupFromWarmBootStatus = false;
+
+/* Value stored in a no-init RAM location to detect a warm boot: the memory
+ * keeps its contents across a warm reset, but not across a power cycle. */
+#define CY_SYSTEM_WARM_BOOT_MAGIC  (0x2F1EA5E5UL)
+static uint32_t cy_warmBootMagic __attribute__((section(".noinit")));
+
 #define CY_ROOT_PATH_SRC_IMO                (0UL)
 #define CY_ROOT_PATH_SRC_EXT                (1UL)
 #if (SRSS_ECO_PRESENT == 1U)
@@ -109,6 +116,18 @@ uint32_t cy_AhbFreqHz = CY_CLK_SYSTEM_FREQ_HZ_DEFAULT;
 *******************************************************************************/
 void SystemInit(void)
 {
+    /* Detect a warm boot: the no-init magic word keeps its value across a
+     * warm reset, but is lost on power cycle. */
+    if (cy_warmBootMagic == CY_SYSTEM_WARM_BOOT_MAGIC)
+    {
+        cy_WakeupFromWarmBootStatus = true;
+    }
+    else
+    {
+        cy_WakeupFromWarmBootStatus = false;
+        cy_warmBootMagic = CY_SYSTEM_WARM_BOOT_MAGIC;
+    }
+
     Cy_PDL_Init(CY_DEVICE_CFG);
     Cy_SystemInit();
 }

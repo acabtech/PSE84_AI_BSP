@@ -52,6 +52,13 @@ uint32_t SystemCoreClock = CY_CLK_SYSTEM_FREQ_HZ_DEFAULT;
 
 uint32_t cy_AhbFreqHz = CY_CLK_SYSTEM_FREQ_HZ_DEFAULT;
 
+bool cy_WakeupFromWarmBootStatus = false;
+
+/* Value stored in a no-init RAM location to detect a warm boot: the memory
+ * keeps its contents across a warm reset, but not across a power cycle. */
+#define CY_SYSTEM_WARM_BOOT_MAGIC  (0x2F1EA5E5UL)
+static uint32_t cy_warmBootMagic __attribute__((section(".noinit")));
+
 /*******************************************************************************
 * SystemCoreClockUpdate (void)
 *******************************************************************************/
@@ -96,6 +103,18 @@ uint32_t cy_delayFreqMhz  = (uint8_t)((CY_CLK_SYSTEM_FREQ_HZ_DEFAULT + CY_DELAY_
 *******************************************************************************/
 void SystemInit(void)
 {
+    /* Detect a warm boot: the no-init magic word keeps its value across a
+     * warm reset, but is lost on power cycle. */
+    if (cy_warmBootMagic == CY_SYSTEM_WARM_BOOT_MAGIC)
+    {
+        cy_WakeupFromWarmBootStatus = true;
+    }
+    else
+    {
+        cy_WakeupFromWarmBootStatus = false;
+        cy_warmBootMagic = CY_SYSTEM_WARM_BOOT_MAGIC;
+    }
+
     Cy_SystemInit();
     /* Enable Event from CM55 */
     MXCM33->CM33_EVENT_CTL = CM55_0_CPU_EVENT;
