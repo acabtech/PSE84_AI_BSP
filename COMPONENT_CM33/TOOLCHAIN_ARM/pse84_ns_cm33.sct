@@ -117,13 +117,13 @@ LR_XIP_PORT0 (CYMEM_CM33_0_m33_nvm_sel_START + MCUBOOT_HEADER_SIZE) (CYMEM_CM33_
   }
 
   /* A region for shared RAM memory where only the Cortex-M33 can allocate data but all cores can access  */
-  cy_sharedmem CYMEM_CM33_0_m33_allocatable_shared_START OVERLAY CYMEM_CM33_0_m33_allocatable_shared_SIZE
+  cy_sharedmem CYMEM_CM33_0_m33_allocatable_shared_START OVERLAY UNINIT CYMEM_CM33_0_m33_allocatable_shared_SIZE
   {
     *(.cy_sharedmem)
   }
 
   /* A region for shared SOC memory */
-  cy_shared_socmem CYMEM_CM33_0_m33_m55_shared_START OVERLAY CYMEM_CM33_0_m33_m55_shared_SIZE
+  cy_shared_socmem CYMEM_CM33_0_m33_m55_shared_START OVERLAY UNINIT CYMEM_CM33_0_m33_m55_shared_SIZE
   {
     *(.cy_shared_socmem)
   }

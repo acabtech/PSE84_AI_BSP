@@ -106,7 +106,7 @@ define block RAM_VECTOR with alignment = VECTORS_ALIGNMENT { section .intvec_ram
 define block NSC with alignment = 4, fixed order {section Veneer$$CMSE};
 
 /* Initialization */
-do not initialize { section .noinit, section .intvec_ram, section .cy_sharedmem  };
+do not initialize { section .noinit, section .intvec_ram, section .cy_sharedmem, section .cy_sharedmem_sec  };
 initialize by copy
 {
   readwrite,

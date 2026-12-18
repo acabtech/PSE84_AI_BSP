@@ -125,7 +125,7 @@ LR_XIP_PORT0 (CYMEM_CM55_0_m55_nvm_sel_START + MCUBOOT_HEADER_SIZE) (CYMEM_CM55_
   }
 
   /* A region for shared RAM memory where only the Cortex-M55 can allocate data but all cores can access*/
-  cy_sharedmem CYMEM_CM55_0_m55_allocatable_shared_START OVERLAY CYMEM_CM55_0_m55_allocatable_shared_SIZE
+  cy_sharedmem CYMEM_CM55_0_m55_allocatable_shared_START OVERLAY UNINIT CYMEM_CM55_0_m55_allocatable_shared_SIZE
   {
     *(.cy_sharedmem)
   }
