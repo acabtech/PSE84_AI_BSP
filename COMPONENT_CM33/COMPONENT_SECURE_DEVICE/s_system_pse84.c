@@ -135,4 +135,19 @@ void SystemCoreClockUpdate (void)
     cy_AhbFreqHz = Cy_SysClk_ClkHfGetFrequency(0UL);
 }
 
+/*******************************************************************************
+* Function Name: SystemCoreClockSetup
+*******************************************************************************/
+void SystemCoreClockSetup (uint32_t systemCoreClk_freq_hz, uint32_t ahb_freq_hz)
+{
+    SystemCoreClock = systemCoreClk_freq_hz;
+
+    /* Sets clock frequency for Delay API */
+    cy_delayFreqHz = SystemCoreClock;
+    cy_delayFreqMhz = (uint32_t)((cy_delayFreqHz + CY_DELAY_1M_MINUS_1_THRESHOLD) / CY_DELAY_1M_THRESHOLD);
+    cy_delayFreqKhz = (cy_delayFreqHz + CY_DELAY_1K_MINUS_1_THRESHOLD) / CY_DELAY_1K_THRESHOLD;
+
+    cy_AhbFreqHz = ahb_freq_hz;
+}
+
 /* [] END OF FILE */
