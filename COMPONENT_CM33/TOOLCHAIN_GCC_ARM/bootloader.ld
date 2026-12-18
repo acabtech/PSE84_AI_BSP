@@ -265,8 +265,6 @@ SECTIONS
 
         *(.bss*)
         *(COMMON)
-        *(.cy_sharedmem_sec)
-        *(.cy_sharedmem)
 
         . = ALIGN(4);
 
@@ -278,6 +276,26 @@ SECTIONS
     {
         KEEP(*(.noinit))
     } > m33s_data_S
+
+    /* A section for secure shared RAM memory */
+    .cy_sharedmem_sec (NOLOAD):
+    {
+        __sec_ram_start__ = .;
+
+        KEEP(*(.cy_sharedmem_sec))
+
+        __sec_ram_end__ = .;
+    } > m33s_shared_S
+
+    /* A section for shared RAM memory where only the Cortex-M33 Secure can allocate data but all cores can access */
+    .cy_sharedmem(NOLOAD):
+    {
+        __public_ram_start__ = .;
+
+        KEEP(*(.cy_sharedmem))
+
+        __public_ram_end__ = .;
+    } > m33s_allocatable_shared_S
 
     /* A section for the heap memory */
     .heap(NOLOAD) : ALIGN(8)

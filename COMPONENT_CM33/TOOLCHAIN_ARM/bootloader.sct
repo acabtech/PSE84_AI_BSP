@@ -115,6 +115,18 @@ LR_XIP_PORT0 (CYMEM_CM33_0_S_bootloader_nvm_sel_S_START + MCUBOOT_HEADER_SIZE) (
   {
     .ANY (+RW +ZI)
   }
+
+  /* A region for secure shared RAM memory - must remain uninitialized */
+  cy_sharedmem_sec CYMEM_CM33_0_S_m33s_shared_S_START CYMEM_CM33_0_S_m33s_shared_SIZE UNINIT
+  {
+    *(.cy_sharedmem_sec)
+  }
+
+  /* A region for public shared RAM memory only the Cortex-M33 Secure can allocate data but all cores can access - must remain uninitialized */
+  cy_sharedmem CYMEM_CM33_0_S_m33s_allocatable_shared_S_START CYMEM_CM33_0_S_m33s_allocatable_shared_SIZE UNINIT
+  {
+    *(.cy_sharedmem)
+  }
 }
 
 /* SRAM, 1 MB */
