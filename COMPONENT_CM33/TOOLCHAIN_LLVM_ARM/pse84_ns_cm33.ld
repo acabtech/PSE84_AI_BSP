@@ -376,7 +376,6 @@ SECTIONS
     /* A section for shared SOC memory */
     .cy_shared_socmem (NOLOAD) : ALIGN(4)
     {
-        KEEP(*(.cy_socmem_data))
         KEEP(*(.cy_shared_socmem))
 
         . = ALIGN(4);
