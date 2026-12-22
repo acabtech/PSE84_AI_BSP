@@ -115,7 +115,7 @@ define block RAM with fixed order { block RAM_DATA, block RAM_OTHER, block RAM_N
 define block RAM_VECTOR with alignment = VECTORS_ALIGNMENT { section .intvec_ram };
 
 /* Initialization */
-do not initialize { section .noinit, section .intvec_ram, section .cy_sharedmem  };
+do not initialize { section .noinit, section .intvec_ram, section .cy_sharedmem, section .cy_shared_socmem, section .cy_gpu_buf  };
 initialize by copy
 {
   readwrite,
