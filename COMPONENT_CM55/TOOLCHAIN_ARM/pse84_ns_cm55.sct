@@ -131,7 +131,7 @@ LR_XIP_PORT0 (CYMEM_CM55_0_m55_nvm_sel_START + MCUBOOT_HEADER_SIZE) (CYMEM_CM55_
   }
 
   /* A region for the GPU buffer */
-  cy_gfx_mem CYMEM_CM55_0_gfx_mem_START CYMEM_CM55_0_gfx_mem_SIZE
+  cy_gfx_mem CYMEM_CM55_0_gfx_mem_START CYMEM_CM55_0_gfx_mem_SIZE UNINIT
   {
     *(.cy_gpu_buf)
   }
