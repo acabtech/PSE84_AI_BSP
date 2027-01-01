@@ -173,9 +173,41 @@ __WEAK void HardFault_Handler(void)
     );
 }
 
-void MemManage_Handler(void)        {while(true){}}
-void BusFault_Handler(void)         {while(true){}}
-void UsageFault_Handler(void)       {while(true){}}
+void MemManage_Handler(void)
+{
+    __asm (
+        "MRS R0, CONTROL\n"
+        "TST R0, #2\n"
+        "ITE EQ\n"
+        "MRSEQ R0, MSP\n"
+        "MRSNE R0, PSP\n"
+        "B SysLib_FaultHandler\n"
+    );
+}
+
+void BusFault_Handler(void)
+{
+    __asm (
+        "MRS R0, CONTROL\n"
+        "TST R0, #2\n"
+        "ITE EQ\n"
+        "MRSEQ R0, MSP\n"
+        "MRSNE R0, PSP\n"
+        "B SysLib_FaultHandler\n"
+    );
+}
+
+void UsageFault_Handler(void)
+{
+    __asm (
+        "MRS R0, CONTROL\n"
+        "TST R0, #2\n"
+        "ITE EQ\n"
+        "MRSEQ R0, MSP\n"
+        "MRSNE R0, PSP\n"
+        "B SysLib_FaultHandler\n"
+    );
+}
 __WEAK void SVC_Handler(void)       {while(true){}}
 void DebugMon_Handler(void)         {while(true){}}
 __WEAK void PendSV_Handler(void)    {while(true){}}

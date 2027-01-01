@@ -129,7 +129,7 @@ SECTIONS
         /* Read only code (constants) */
         *(.rodata .rodata.* .constdata .constdata.* .conststring .conststring.*)
         /* Exclude certain files from this section as they will be placed in RAM */
-        *(EXCLUDE_FILE(*cy_syslib.* *cy_syslib_ext.* *cy_smif.* *cy_smif_memnum.* *cy_smif_memslot.* *cy_smif_sfdp.* *cy_smif_hb_flash.* *cyhal_qspi.* *mtb_hal_memoryspi.* *mtb_serial_memory.* *freertos/Source*.* *cy_clib_support*.* *cy_mutex_pool*.* *cy_time.* *cyabs_*.* *cy_worker_thread.* *cmsis*.*) .text*)
+        *(EXCLUDE_FILE(*cy_syslib.* *cy_syslib_ext.* *cy_smif.* *cy_smif_memnum.* *cy_smif_memslot.* *cy_smif_sfdp.* *cy_smif_hb_flash.* *mtb_hal_memoryspi.* *mtb_serial_memory.* *freertos/Source*.* *cy_clib_support*.* *cy_mutex_pool*.* *cy_time.* *cyabs_*.* *cy_worker_thread.* *cmsis*.*) .text*)
 
         . = ALIGN(4);
 
@@ -161,6 +161,11 @@ SECTIONS
         LONG(LOADADDR(.data))       /* From load address in ext flash  */
         LONG(ADDR(.data))           /* To run address in DTCM  */
         LONG(SIZEOF(.data)/4)       /* Size in words */
+
+        /* Read-only after relocation data in DTCM */
+        LONG(LOADADDR(.data.rel.ro))    /* From load address in ext flash  */
+        LONG(ADDR(.data.rel.ro))        /* To run address in DTCM  */
+        LONG(SIZEOF(.data.rel.ro)/4)    /* Size in words */
 
         /* Initialized data in SOC memory */
         LONG(LOADADDR(.cy_socmem_data))     /* From load address in ext flash  */
@@ -372,7 +377,6 @@ SECTIONS
 
         __bss_end__ = .;
     } > m55_data_INTERNAL
-
 
     __stack = ORIGIN(m55_data_INTERNAL) + LENGTH(m55_data_INTERNAL);
     __stack_limit = __stack - __stack_size;

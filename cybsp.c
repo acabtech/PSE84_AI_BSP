@@ -176,8 +176,9 @@ cy_rslt_t _cybsp_ipc_srf_init()
     Cy_SysInt_Init(&intr_cfg_sema, cybsp_srf_ipc_semaphore_interrupt_handler);
     cy_stc_sysint_t intr_cfg_queue = {.intrSrc = (IRQn_Type)CY_IPC_INTR_MUX(ipc_config.queue_irq), .intrPriority = 7u};
     Cy_SysInt_Init(&intr_cfg_queue, cybsp_srf_ipc_queue_interrupt_handler);
-    NVIC_EnableIRQ((IRQn_Type)CY_IPC_INTR_MUX(ipc_config.semaphore_irq));
-    NVIC_EnableIRQ((IRQn_Type)CY_IPC_INTR_MUX(ipc_config.queue_irq));
+    /* Keep the IRQs disabled until the IPC instance they service is initialized */
+    NVIC_DisableIRQ((IRQn_Type)CY_IPC_INTR_MUX(ipc_config.semaphore_irq));
+    NVIC_DisableIRQ((IRQn_Type)CY_IPC_INTR_MUX(ipc_config.queue_irq));
     /** Setup IPC for use in secure requests */
     uint32_t mtb_srf_ipc_semaphore_idx_list[MTB_SRF_IPC_SEMA_COUNT];
     /* Initialize semaphore index list */
@@ -255,6 +256,13 @@ cy_rslt_t _cybsp_ipc_srf_init()
         result = mtb_srf_ipc_client_init(&cybsp_mtb_srf_client_context, &client_init_cfg);
     }
     #endif // (CY_SYSTEM_CPU_M33)
+
+    /* Only enable the SRF IPC interrupts once the instance they service is initialized */
+    if (CY_RSLT_SUCCESS == result)
+    {
+        NVIC_EnableIRQ((IRQn_Type)CY_IPC_INTR_MUX(ipc_config.semaphore_irq));
+        NVIC_EnableIRQ((IRQn_Type)CY_IPC_INTR_MUX(ipc_config.queue_irq));
+    }
     return result;
 }
 #endif // defined(COMPONENT_MW_MTB_IPC) && !defined(COMPONENT_SECURE_DEVICE) && !defined(CYBSP_DISABLE_SRF_INIT)

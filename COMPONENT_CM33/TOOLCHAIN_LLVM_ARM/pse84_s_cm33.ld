@@ -190,6 +190,11 @@ SECTIONS
         LONG (ADDR(.data))                          /* To run address in RAM */
         LONG (SIZEOF(.data)/4)                      /* Size in words */
 
+        /* Read-only after relocation data in SRAM */
+        LONG (LOADADDR(.data.rel.ro))               /* From load address in ext flash */
+        LONG (ADDR(.data.rel.ro))                   /* To run address in RAM */
+        LONG (SIZEOF(.data.rel.ro)/4)               /* Size in words */
+
         /* Performance-sensitive or critical functions that need to be executed in SRAM */
         LONG(LOADADDR(.app_code_ram))                       /* From load address in ext flash */
         LONG(ADDR(.app_code_ram) + m33s_code_sel_S_Offset)  /* To run address in RAM - using S-AHB for copying */
