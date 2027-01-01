@@ -162,6 +162,11 @@ SECTIONS
         LONG(ADDR(.data))           /* To run address in DTCM  */
         LONG(SIZEOF(.data)/4)       /* Size in words */
 
+        /* Read-only after relocation data in DTCM */
+        LONG(LOADADDR(.data.rel.ro))    /* From load address in ext flash  */
+        LONG(ADDR(.data.rel.ro))        /* To run address in DTCM  */
+        LONG(SIZEOF(.data.rel.ro)/4)    /* Size in words */
+
         /* Initialized data in SOC memory */
         LONG(LOADADDR(.cy_socmem_data))     /* From load address in ext flash  */
         LONG(ADDR(.cy_socmem_data))         /* To run address in SOCMEM  */
@@ -365,14 +370,6 @@ SECTIONS
         . = ALIGN(4);
 
         __bss_end__ = .;
-    } > m55_data_INTERNAL
-
-    /* Global Offset Table: Stores addresses for position-independent code. */
-    .got (NOLOAD) :
-    {
-        . = ALIGN(16);  /* Align to cache line boundary */
-        *(.got)
-        *(.got.plt)
     } > m55_data_INTERNAL
 
     __stack = ORIGIN(m55_data_INTERNAL) + LENGTH(m55_data_INTERNAL);
