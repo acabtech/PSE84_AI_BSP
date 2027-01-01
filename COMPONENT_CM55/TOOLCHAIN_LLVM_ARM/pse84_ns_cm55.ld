@@ -182,6 +182,11 @@ SECTIONS
         LONG (ADDR(.app_code_socmem))     /* To run address in SOCMEM  */
         LONG (SIZEOF(.app_code_socmem)/4) /* Size in words */
 
+        /* Read-only after relocation data in RAM */
+        LONG(LOADADDR(.data.rel.ro))      /* From load address in ext flash */
+        LONG(ADDR(.data.rel.ro))          /* To run address in RAM */
+        LONG(SIZEOF(.data.rel.ro)/4)      /* Size in words */
+
         __copy_table_end__ = .;
     } > m55_nvm_sel
 
@@ -211,6 +216,7 @@ SECTIONS
         *cy_smif_memslot.*(.text*)
         *cy_smif_sfdp.*(.text*)
         *cy_smif_hb_flash.*(.text*)
+        *cyhal_qspi.*(.text*)
         *mtb_hal_memoryspi.*(.text*)
         *mtb_serial_memory.*(.text*)
         *freertos/Source*.*(.text*)
