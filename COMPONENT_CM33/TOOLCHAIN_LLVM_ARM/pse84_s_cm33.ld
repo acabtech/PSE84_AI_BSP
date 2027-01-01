@@ -195,6 +195,11 @@ SECTIONS
         LONG(ADDR(.app_code_ram) + m33s_code_sel_S_Offset)  /* To run address in RAM - using S-AHB for copying */
         LONG(SIZEOF(.app_code_ram)/4)                       /* Size in words */
 
+        /* Read-only after relocation data in RAM */
+        LONG(LOADADDR(.data.rel.ro))                        /* From load address in ext flash */
+        LONG(ADDR(.data.rel.ro))                            /* To run address in RAM */
+        LONG(SIZEOF(.data.rel.ro)/4)                        /* Size in words */
+
         __copy_table_end__ = .;
     } > m33s_nvm_sel_S
 

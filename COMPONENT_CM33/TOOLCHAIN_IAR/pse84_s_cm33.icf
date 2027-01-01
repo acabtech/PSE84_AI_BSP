@@ -128,7 +128,7 @@ initialize by copy
 /* Serial Memory Interface block #0 memory #1, 16 MB */
 reserve region "MCUBOOT_HEADER" = [from start(m33s_nvm_sel_S) size MCUBOOT_HEADER_SIZE];
 /* A reserved region for the trail space for the signature used by the bootloader - do not place any code here */
-reserve region "M33S_TRAILER" = [from (start(m33s_trailer_sel_S) + 1) size CYMEM_CM33_0_S_m33s_trailer_SIZE];
+reserve region "M33S_TRAILER" = [from (start(m33s_trailer_sel_S)) size CYMEM_CM33_0_S_m33s_trailer_SIZE];
 
 place in m33s_nvm_sel_S { first section .intvec};
 place in m33s_nvm_sel_S { first block NSC, readonly };
